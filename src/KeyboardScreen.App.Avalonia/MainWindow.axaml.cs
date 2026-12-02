@@ -85,7 +85,7 @@ public sealed partial class MainWindow : Window
             settings.HasCompletedOnboarding = true;
             if (!string.IsNullOrWhiteSpace(selectedIp))
             {
-                settings.DeviceEndpoint = $"http://{selectedIp}/image/upload";
+                settings.DeviceEndpoint = $"http://{selectedIp}/upload";
             }
             await settingsStore.SaveAsync(settings);
         }

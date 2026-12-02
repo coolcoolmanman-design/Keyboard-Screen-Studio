@@ -2,8 +2,9 @@ name: CI checks
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "linx68-latest-firmware"]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read

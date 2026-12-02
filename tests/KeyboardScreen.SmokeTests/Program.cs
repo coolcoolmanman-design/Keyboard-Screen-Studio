@@ -418,7 +418,7 @@ var handler = new RecordingHandler();
 using var client = new HttpClient(handler);
 using var transport = new HttpImageDeviceTransport(client);
 var testFrame = renderer.Render(themes[0], SystemSnapshot.DesignSample);
-var pushResult = await transport.PushAsync(new Uri("http://device.test/image/upload"), testFrame);
+var pushResult = await transport.PushAsync(new Uri("http://device.test/upload"), testFrame);
 Assert(pushResult.Success, "transport should report success");
 Assert(handler.LastMethod == HttpMethod.Post, "transport must use POST");
 Assert(handler.LastContentType == "image/jpeg", "transport must send image/jpeg");
@@ -448,7 +448,7 @@ if (OperatingSystem.IsWindows())
 
     using var realTransport = new HttpImageDeviceTransport();
     var loopbackResult = await realTransport.PushAsync(
-        new Uri($"http://127.0.0.1:{loopbackPort}/image/upload"),
+        new Uri($"http://127.0.0.1:{loopbackPort}/upload"),
         testFrame);
     var (loopbackMethod, loopbackContentType, loopbackBody) = await receiveTask;
     Assert(loopbackResult.Success, "real loopback device push must succeed");

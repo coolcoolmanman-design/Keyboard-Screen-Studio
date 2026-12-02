@@ -1041,7 +1041,7 @@ public sealed class MainWindowViewModel : ObservableObject, IAsyncDisposable
             return false;
         }
 
-        endpoint = new Uri($"http://{address}/image/upload", UriKind.Absolute);
+        endpoint = new Uri($"http://{address}/upload", UriKind.Absolute);
         return true;
     }
 
