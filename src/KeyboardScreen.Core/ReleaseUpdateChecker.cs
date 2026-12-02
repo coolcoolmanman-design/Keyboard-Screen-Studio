@@ -19,7 +19,7 @@ public sealed record UpdateCheckResult(
 /// </summary>
 public sealed class ReleaseUpdateChecker
 {
-    public const string Repository = "zcat95/Keyboard-Screen-Studio";
+    public const string Repository = "coolcoolmanman-design/Keyboard-Screen-Studio";
     private const string LatestReleaseApi = "https://api.github.com/repos/" + Repository + "/releases/latest";
     private readonly HttpClient _http;
 

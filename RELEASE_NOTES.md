@@ -1,18 +1,18 @@
-# v1.1.2
+# v1.1.3
 
-本版本修复点阵主题渲染、内置 MiSans 默认字体，并显著减小安装包体积。
+Fork release for the Linx68 keyboard's upgraded firmware.
 
-## 改进
+## Changes
 
-- 安装包体积显著减小：单文件便携版从约 208MB 降至约 121MB。
-- 主题渲染引擎切换为 Skia，Windows 与 Mac 渲染统一；部分主题画面观感可能略有差异。
-- 内置 MiSans 字体并设为默认字体，中文与数字显示更统一。
+- Adapt image pushes from old `POST /image/upload` to upgraded firmware `POST /upload`.
+- Update Windows + Mac clients and smoke tests.
+- Keep PC-rendered JPEG + real-data model for KSS.
+- CI: restore macOS project before reference build; enable `linx68-latest-firmware`; `workflow_dispatch`.
+- See `FORK_NOTES.md`.
 
-## 修复
+## Firmware notes
 
-- 修复点阵系列主题数字渲染成粘连方块的问题，恢复为独立圆点观感。
-
-## 平台说明
-
-- Windows x64：本次 Release 提供自包含绿色版本。
-- macOS：Intel 与 Apple Silicon 构建路径已准备，仍待真实设备验证，暂不随本次 Release 发布。
+- New firmware image API: `POST /upload`, JPG/PNG raw bytes, suggested 142x428, <=4MB, overwrites previous.
+- `/set` brightness/sleep remains.
+- `/elf` exists for separate Linx mini-app ELF upload; not used by this KSS image-push release.
+- Real time/weather/music/CPU data remains PC-rendered for KSS; not available inside mini-app ELF without firmware APIs.
